@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stxrmoni</title>
+<meta name="description" content="I build apps my family actually uses, and games I'd want to play myself. Links to my projects.">
+<meta property="og:title" content="Stxrmoni">
+<meta property="og:description" content="Apps my family actually uses, and games I'd want to play myself.">
+<meta property="og:image" content="https://stxrmoni.github.io/avatar.png">
+<meta property="og:url" content="https://stxrmoni.github.io/">
+<meta name="theme-color" content="#6b2d5c">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{--plum:#6b2d5c;--deep:#4a1d3f;--cream:#f3d9b1;--ink:#fbf1e2}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#86407a 0,var(--plum) 45%,var(--deep) 100%) fixed;color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;display:flex;justify-content:center}
+main{width:100%;max-width:520px;padding:56px 20px 40px;text-align:center}
+.logo{width:112px;height:112px;border-radius:50%;box-shadow:0 10px 40px #0005}
+h1{font:600 44px/1.05 "Cormorant Garamond",Georgia,serif;color:var(--cream);margin:18px 0 6px;letter-spacing:.5px}
+.bio{margin:0 auto 32px;max-width:34ch;color:#ead7c4}
+h2{font:600 15px Figtree,sans-serif;color:var(--cream);opacity:.8;margin:28px 0 10px;text-align:left}
+a.link{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:#ffffff14;border:1px solid #f3d9b155;border-radius:14px;padding:14px 16px;margin:10px 0;min-height:64px;text-align:left;transition:background .15s,transform .15s}
+a.link:hover{background:#ffffff26;transform:translateY(-1px)}
+a.link:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+a.link i{font-size:26px;color:var(--cream);flex:none;width:30px;text-align:center}
+a.link b{display:block;font-weight:600}
+a.link span{display:block;font-size:14px;color:#e0c9b4}
+a.link.main{background:var(--cream);color:var(--deep);border-color:var(--cream)}
+a.link.main i{color:var(--plum)}
+a.link.main span{color:#6b4a5f}
+a.link.main:hover{background:#fbe8c8}
+footer{margin-top:36px;font-size:13px;color:#d9bfae}
+@media(prefers-reduced-motion:reduce){a.link{transition:none}a.link:hover{transform:none}}
+</style>
+</head>
+<body>
+<main>
+<img class="logo" src="avatar.png" alt="Stxrmoni logo: a cream S in a ring on plum" width="112" height="112">
+<h1>Stxrmoni</h1>
+<p class="bio">I build apps my family actually uses, and games I'd want to play myself.</p>
+
+<div id="links"></div>
+
+<footer>Made by Stxrmoni · <a href="https://github.com/Stxrmoni/Stxrmoni.github.io" style="color:inherit">page source</a></footer>
+</main>
+
+<script>
+{
+  // To add a link: add a line here. "main: true" makes it the highlighted cream button.
+  const sections = [
+    { title: "Deep Delve", links: [
+      { main: true, icon: "device-gamepad-2", label: "Play Deep Delve on itch.io", sub: "A dungeon crawler with no bottom. Free for Windows", url: "https://starmoney.itch.io/deep-delve" },
+      { icon: "player-play", label: "Watch a full run", sub: "From the Entrance to 700m, right in your browser", url: "https://stxrmoni.github.io/deepdelve/" },
+      { icon: "code", label: "Deep Delve source code", sub: "Python, on GitHub", url: "https://github.com/Stxrmoni/deepdelve" },
+    ]},
+    { title: "Velvet Wishlist", links: [
+      { icon: "gift", label: "Velvet Wishlist", sub: "Private gift planning for families", url: "https://github.com/Stxrmoni/velvet-wishlist" },
+    ]},
+    { title: "Find me", links: [
+      { icon: "brand-github", label: "GitHub", sub: "@Stxrmoni", url: "https://github.com/Stxrmoni" },
+      { icon: "device-gamepad", label: "itch.io", sub: "starmoney", url: "https://starmoney.itch.io" },
+      { icon: "brand-discord", label: "Discord", sub: "Message me", url: "https://discord.com/users/1150243908639535195" },
+    ]},
+  ];
+  const esc = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  document.getElementById("links").innerHTML = sections.map(s =>
+    `<h2>${esc(s.title)}</h2>` + s.links.map(l =>
+      `<a class="link${l.main ? " main" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener">
+        <i class="ti ti-${esc(l.icon)}" aria-hidden="true"></i>
+        <div><b>${esc(l.label)}</b><span>${esc(l.sub)}</span></div>
+      </a>`).join("")
+  ).join("");
+}
+</script>
+</body>
+</html>

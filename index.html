@@ -9,60 +9,86 @@
 <meta property="og:description" content="Apps my family actually uses, and games I'd want to play myself.">
 <meta property="og:image" content="https://stxrmoni.github.io/avatar.png">
 <meta property="og:url" content="https://stxrmoni.github.io/">
-<meta name="theme-color" content="#6b2d5c">
+<meta name="theme-color" content="#141016">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <style>
-:root{--plum:#6b2d5c;--deep:#4a1d3f;--cream:#f3d9b1;--ink:#fbf1e2}
+/* 60 / 30 / 10
+   60  background  --bg       near-black plum
+   30  surfaces    --surface  panels, dividers and quiet text
+   10  accent      --accent   cream: the one main button and the arrows */
+:root{
+  --bg:#141016;
+  --surface:#221c24; --line:#322a34; --hover:#2a232c; --muted:#9d929f;
+  --text:#efe9ee;
+  --accent:#f3d9b1; --on-accent:#2a1a24;
+}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#86407a 0,var(--plum) 45%,var(--deep) 100%) fixed;color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;display:flex;justify-content:center}
-main{width:100%;max-width:520px;padding:56px 20px 40px;text-align:center}
-.logo{width:112px;height:112px;border-radius:50%;box-shadow:0 10px 40px #0005}
-h1{font:600 44px/1.05 "Cormorant Garamond",Georgia,serif;color:var(--cream);margin:18px 0 6px;letter-spacing:.5px}
-.bio{margin:0 auto 32px;max-width:34ch;color:#ead7c4}
-h2{font:600 15px Figtree,sans-serif;color:var(--cream);opacity:.8;margin:28px 0 10px;text-align:left}
-a.link{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:#ffffff14;border:1px solid #f3d9b155;border-radius:14px;padding:14px 16px;margin:10px 0;min-height:64px;text-align:left;transition:background .15s,transform .15s}
-a.link:hover{background:#ffffff26;transform:translateY(-1px)}
-a.link:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
-a.link i{font-size:26px;color:var(--cream);flex:none;width:30px;text-align:center}
-a.link b{display:block;font-weight:600}
-a.link span{display:block;font-size:14px;color:#e0c9b4}
-a.link.main{background:var(--cream);color:var(--deep);border-color:var(--cream)}
-a.link.main i{color:var(--plum)}
-a.link.main span{color:#6b4a5f}
-a.link.main:hover{background:#fbe8c8}
-footer{margin-top:36px;font-size:13px;color:#d9bfae}
-@media(prefers-reduced-motion:reduce){a.link{transition:none}a.link:hover{transform:none}}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:480px;margin:0 auto;padding:48px 20px 40px}
+
+header{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+header img{width:64px;height:64px;border-radius:50%;flex:none}
+h1{font-size:24px;font-weight:600;letter-spacing:-.01em;margin:0}
+.bio{margin:2px 0 0;color:var(--muted);font-size:15px}
+
+.cta{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--accent);color:var(--on-accent);text-decoration:none;border-radius:12px;padding:16px 18px;font-weight:600}
+.cta small{display:block;font-weight:400;font-size:14px;opacity:.75}
+.cta i{font-size:22px}
+.cta:hover{background:#f7e3c4}
+
+h2{font-size:13px;font-weight:500;color:var(--muted);margin:28px 0 8px 4px}
+.group{background:var(--surface);border-radius:12px;overflow:hidden}
+.row{display:flex;align-items:center;gap:14px;padding:14px 16px;min-height:60px;color:var(--text);text-decoration:none;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row:hover{background:var(--hover)}
+.row > i{font-size:20px;color:var(--muted);width:22px;text-align:center;flex:none}
+.row div{flex:1;min-width:0}
+.row b{display:block;font-weight:500}
+.row span{display:block;font-size:14px;color:var(--muted)}
+.row .go{color:var(--accent);font-size:18px;width:auto}
+
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+footer{margin-top:32px;font-size:13px;color:var(--muted);padding-left:4px}
+footer a{color:inherit}
 </style>
 </head>
 <body>
 <main>
-<img class="logo" src="avatar.png" alt="Stxrmoni logo: a cream S in a ring on plum" width="112" height="112">
-<h1>Stxrmoni</h1>
-<p class="bio">I build apps my family actually uses, and games I'd want to play myself.</p>
+<header>
+  <img src="avatar.png" alt="Stxrmoni logo" width="64" height="64">
+  <div>
+    <h1>Stxrmoni</h1>
+    <p class="bio">I build apps my family actually uses, and games I'd want to play myself.</p>
+  </div>
+</header>
+
+<a class="cta" href="https://starmoney.itch.io/deep-delve" target="_blank" rel="noopener">
+  <div>Play Deep Delve<small>Free dungeon crawler for Windows, on itch.io</small></div>
+  <i class="ti ti-arrow-up-right" aria-hidden="true"></i>
+</a>
 
 <div id="links"></div>
 
-<footer>Made by Stxrmoni · <a href="https://github.com/Stxrmoni/Stxrmoni.github.io" style="color:inherit">page source</a></footer>
+<footer><a href="https://github.com/Stxrmoni/Stxrmoni.github.io">Page source</a></footer>
 </main>
 
 <script>
 {
-  // To add a link: add a line here. "main: true" makes it the highlighted cream button.
+  // To add a link: add a line to a section below.
   const sections = [
     { title: "Deep Delve", links: [
-      { main: true, icon: "device-gamepad-2", label: "Play Deep Delve on itch.io", sub: "A dungeon crawler with no bottom. Free for Windows", url: "https://starmoney.itch.io/deep-delve" },
-      { icon: "player-play", label: "Watch a full run", sub: "From the Entrance to 700m, right in your browser", url: "https://stxrmoni.github.io/deepdelve/" },
-      { icon: "code", label: "Deep Delve source code", sub: "Python, on GitHub", url: "https://github.com/Stxrmoni/deepdelve" },
+      { icon: "player-play", label: "Watch a full run", sub: "Entrance to 700m, in your browser", url: "https://stxrmoni.github.io/deepdelve/" },
+      { icon: "code", label: "Source code", sub: "Python, on GitHub", url: "https://github.com/Stxrmoni/deepdelve" },
     ]},
     { title: "Velvet Wishlist", links: [
       { icon: "gift", label: "Velvet Wishlist", sub: "Private gift planning for families", url: "https://github.com/Stxrmoni/velvet-wishlist" },
     ]},
-    { title: "Find me", links: [
+    { title: "Elsewhere", links: [
       { icon: "brand-github", label: "GitHub", sub: "@Stxrmoni", url: "https://github.com/Stxrmoni" },
       { icon: "device-gamepad", label: "itch.io", sub: "starmoney", url: "https://starmoney.itch.io" },
       { icon: "brand-discord", label: "Discord", sub: "Message me", url: "https://discord.com/users/1150243908639535195" },
@@ -70,11 +96,12 @@ footer{margin-top:36px;font-size:13px;color:#d9bfae}
   ];
   const esc = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   document.getElementById("links").innerHTML = sections.map(s =>
-    `<h2>${esc(s.title)}</h2>` + s.links.map(l =>
-      `<a class="link${l.main ? " main" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener">
+    `<h2>${esc(s.title)}</h2><div class="group">` + s.links.map(l =>
+      `<a class="row" href="${esc(l.url)}" target="_blank" rel="noopener">
         <i class="ti ti-${esc(l.icon)}" aria-hidden="true"></i>
         <div><b>${esc(l.label)}</b><span>${esc(l.sub)}</span></div>
-      </a>`).join("")
+        <i class="ti ti-arrow-up-right go" aria-hidden="true"></i>
+      </a>`).join("") + `</div>`
   ).join("");
 }
 </script>
